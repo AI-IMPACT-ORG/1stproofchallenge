@@ -1,0 +1,46 @@
+# Proposal for an answer for Q10 of the 1stproof challenge
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# CI for First Proof Q10: Agda typecheck + Python sanity tests
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  agda:
+    name: Agda
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Agda
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y agda
+
+      - name: Typecheck Q10
+        run: agda -i . FirstProof/Q10/Q10.agda
+
+      - name: Typecheck Q10 PCG literate
+        run: agda -i . FirstProof/Q10/FirstProof_Q10_PCG.lagda.md
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install numpy
+
+      - name: Run Q10 operator sanity test
+        run: python3 FirstProof/Q10/q10_operator_sanity.py

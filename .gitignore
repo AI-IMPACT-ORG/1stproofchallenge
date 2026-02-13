@@ -1,0 +1,8 @@
+# Proposal for an answer for Q10 of the 1stproof challenge
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Ignore Q6 (this repo is Q10-only)
+Q6/
+
+# macOS
+.DS_Store
